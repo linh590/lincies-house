@@ -65,9 +65,19 @@ export default function StaysPage() {
       matches: (location: string) => location.startsWith("Rosemead"),
     },
     {
+      key: "dallas",
+      label: "Dallas",
+      matches: (location: string) => location.startsWith("Dallas"),
+    },
+    {
+      key: "plano",
+      label: "Plano",
+      matches: (location: string) => location.startsWith("Plano"),
+    },
+    {
       key: "other-locations",
       label: "Other Locations",
-      matches: (location: string) => !location.startsWith("Monterey Park") && !location.startsWith("Rosemead"),
+      matches: (location: string) => !["Monterey Park", "Rosemead", "Dallas", "Plano"].some((city) => location.startsWith(city)),
     },
   ];
   const groupedHouseCards = locationGroups
