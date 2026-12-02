@@ -53,6 +53,30 @@ export default function StaysPage() {
       href: `/stays/${listing.slug}#room-options`,
     })),
   );
+  const locationGroups = [
+    {
+      key: "monterey-park",
+      label: "Monterey Park",
+      matches: (location: string) => location.startsWith("Monterey Park"),
+    },
+    {
+      key: "rosemead",
+      label: "Rosemead",
+      matches: (location: string) => location.startsWith("Rosemead"),
+    },
+    {
+      key: "other-locations",
+      label: "Other Locations",
+      matches: (location: string) => !location.startsWith("Monterey Park") && !location.startsWith("Rosemead"),
+    },
+  ];
+  const groupedHouseCards = locationGroups
+    .map((group) => ({ ...group, cards: houseCards.filter((card) => group.matches(card.location)) }))
+    .filter((group) => group.cards.length > 0);
+  const groupedRoomCards = locationGroups
+    .map((group) => ({ ...group, cards: roomCards.filter((card) => group.matches(card.location)) }))
+    .filter((group) => group.cards.length > 0);
+
 
   return (
     <main className="stays-page">
@@ -120,17 +144,24 @@ export default function StaysPage() {
             <h2>Available Houses</h2>
             <p>Choose a furnished house, guesthouse or private studio.</p>
           </div>
-          <div className="stays-card-grid">
-            {houseCards.map((card) => (
-              <Link className="stays-card" href={card.href} key={card.key}>
-                <img src={card.image} alt={card.title} />
-                <div>
-                  <span>{card.location}</span>
-                  <h2>{card.title}</h2>
-                  <p>{card.description}</p>
-                  <b>View House →</b>
+          <div className="stays-area-groups">
+            {groupedHouseCards.map((group) => (
+              <section className="stays-area-group" key={`house-${group.key}`}>
+                <div className="stays-area-heading"><span>Area</span><h3>{group.label}</h3><small>{group.cards.length} house options</small></div>
+                <div className="stays-card-grid">
+                  {group.cards.map((card) => (
+                    <Link className="stays-card" href={card.href} key={card.key}>
+                      <img src={card.image} alt={card.title} />
+                      <div>
+                        <span>{card.location}</span>
+                        <h2>{card.title}</h2>
+                        <p>{card.description}</p>
+                        <b>View House →</b>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              </Link>
+              </section>
             ))}
           </div>
         </section>
@@ -140,17 +171,24 @@ export default function StaysPage() {
             <h2>Available Rooms</h2>
             <p>Choose a private room, then open the matching property for its verified Airbnb link.</p>
           </div>
-          <div className="stays-card-grid">
-            {roomCards.map((card) => (
-              <Link className="stays-card" href={card.href} key={card.key}>
-                <img src={card.image} alt={card.title} />
-                <div>
-                  <span>{card.location}</span>
-                  <h2>{card.title}</h2>
-                  <p>{card.description}</p>
-                  <b>View Room →</b>
+          <div className="stays-area-groups">
+            {groupedRoomCards.map((group) => (
+              <section className="stays-area-group" key={`room-${group.key}`}>
+                <div className="stays-area-heading"><span>Area</span><h3>{group.label}</h3><small>{group.cards.length} room options</small></div>
+                <div className="stays-card-grid">
+                  {group.cards.map((card) => (
+                    <Link className="stays-card" href={card.href} key={card.key}>
+                      <img src={card.image} alt={card.title} />
+                      <div>
+                        <span>{card.location}</span>
+                        <h2>{card.title}</h2>
+                        <p>{card.description}</p>
+                        <b>View Room →</b>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              </Link>
+              </section>
             ))}
           </div>
         </section>

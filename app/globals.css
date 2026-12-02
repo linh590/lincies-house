@@ -554,3 +554,10 @@ html{scroll-padding-top:150px}
 .stays-filter-section{scroll-margin-top:96px}
 .stays-inventory:has(#house-stays:target) #room-stays{display:none}
 .stays-inventory:has(#room-stays:target) #house-stays{display:none}
+.stays-area-groups{display:grid;gap:48px;margin-top:28px}
+.stays-area-group{display:grid;gap:18px}
+.stays-area-heading{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:0 2px 12px;border-bottom:1px solid rgba(30,91,150,.18)}
+.stays-area-heading span{border-radius:999px;padding:6px 10px;background:#eaf2fb;color:#1e5b96;font-size:11px;font-weight:950;letter-spacing:.1em;text-transform:uppercase}
+.stays-area-heading h3{margin:0;color:#183a59;font-size:28px;letter-spacing:-.03em}
+.stays-area-heading small{color:#687970;font-size:13px;font-weight:850}
+@media(max-width:680px){.stays-area-groups{gap:38px}.stays-area-heading{grid-template-columns:auto 1fr}.stays-area-heading h3{font-size:24px}.stays-area-heading small{grid-column:1/-1}}
