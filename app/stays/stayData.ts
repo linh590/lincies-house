@@ -27,7 +27,7 @@ export type StayListing = {
 };
 
 const airbnbLinks = {
-  luxury: "https://www.airbnb.com/rooms/1103654369988982716?photo_id=1853436813&source_impression_id=p3_1779909177_P3yjqIiK9tpahMl_&previous_page_section_name=1000",
+  luxury: "https://www.airbnb.com/rooms/1704575427682625432",
   sunrise: "https://www.airbnb.com/rooms/1342928013116113413?photo_id=2076854264&source_impression_id=p3_1779909177_P3xkAqtSUZ1Sz9oO&previous_page_section_name=1000",
   pink: "https://www.airbnb.com/rooms/1202102287797915190?photo_id=1958420453&source_impression_id=p3_1779909177_P3p_v0trDoGkPxMb&previous_page_section_name=1000",
   rosemead3201Front: "https://www.airbnb.com/rooms/715796992066591804",
@@ -69,23 +69,23 @@ function stayImages(slug: string) {
 export const stayListings: StayListing[] = [
   {
     slug: "luxury-pool-jacuzzi",
-    title: "Luxury Home with Pool & Jacuzzi",
-    shortTitle: "Luxury Pool Home",
-    location: "Dallas, Texas",
-    description: "A polished Lincies House stay with resort-style pool vibes, bright gathering spaces and a professionally hosted experience in Dallas.",
+    title: "West Covina Group Villa with Pool & Jacuzzi",
+    shortTitle: "West Covina Pool Villa",
+    location: "West Covina, California",
+    description: "A spacious West Covina group villa with a private pool, jacuzzi, bright gathering spaces and a professionally hosted experience.",
     bookUrl: airbnbLinks.luxury,
     reviewUrl: airbnbLinks.luxury,
     type: "Entire Home",
-    sleeps: "Sleeps 8",
+    sleeps: "Up to 16 Guests",
     bedrooms: "4 Bedrooms",
-    bathrooms: "3 Bathrooms",
+    bathrooms: "3.5 Bathrooms",
     parking: "Free Parking",
     wifi: "Fast WiFi",
     checkIn: "Self Check-In",
     images: stayImages("luxury-pool-jacuzzi"),
-    love: ["Resort-style pool and outdoor lounging", "Bright living room for families and groups", "Professionally hosted by Lincies House", "Fully equipped kitchen for longer stays", "Great for Dallas visits, family trips and special stays"],
+    love: ["Private pool, jacuzzi and outdoor lounging", "Bright living room for families and groups", "Professionally hosted by Lincies House", "Fully equipped kitchen for longer stays", "Great for West Covina visits, family trips and special stays"],
     reviews: ["We enjoyed our stay. The home worked very well for our needs. The host Mykin was proactive and friendly. Thanks for having us.", "The home was so welcoming and beautiful! Great experience and the host was great in their hospitality and communication. I would come back and refer this place to anyone looking for a great getaway.", "MyKin's property was very spacious and well maintained, making it perfect for hosting gatherings and celebrating special occasions. We loved the open concept layout, and everything was clean and comfortable."],
-    locationHighlights: ["Easy access to Dallas attractions", "Near restaurants and grocery stores", "Good fit for families and groups", "Convenient for longer stays and relocation trips"],
+    locationHighlights: ["West Covina in the San Gabriel Valley", "Near restaurants and grocery stores", "Good fit for families and groups", "Convenient for longer stays and special trips"],
   },
   {
     slug: "sunrise-studio",
