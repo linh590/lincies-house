@@ -441,6 +441,14 @@ html{scroll-padding-top:150px}
 @media(max-width:760px){.stay-type-grid{grid-template-columns:1fr}.stay-type-card{min-height:0;padding:27px}.stays-listing-section{padding-top:18px}}
 @media(max-width:420px){.stay-property-option{min-height:130px;padding:14px 12px}.stay-property-option strong{font-size:24px}.stay-property-option i{font-size:11px}}
 
+/* Clear listing links for direct booking verification */
+.stays-card-main{display:flex;flex:1;flex-direction:column;color:inherit;text-decoration:none}
+.stays-card-main>div{padding:24px 24px 10px}
+.stays-card-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:0 24px 24px!important;margin-top:auto}
+.stays-card-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 12px;border:1px solid rgba(24,58,89,.16);border-radius:14px;color:#183a59;text-align:center;text-decoration:none;font-size:13px;font-weight:900;line-height:1.2}
+.stays-card-actions a:last-child{border-color:#ff385c;background:#ff385c;color:#fff;box-shadow:0 10px 22px rgba(255,56,92,.2)}
+@media(max-width:420px){.stays-card-actions{grid-template-columns:1fr;padding:0 18px 20px!important}.stays-card-main>div{padding:20px 18px 8px}}
+
 /* Real Airbnb review snippets on Stay With Lincies House */
 .stay-gallery-card{display:flex!important;flex-direction:column;min-width:0;background:#fffdf8;border:1px solid rgba(24,40,32,.08);overflow:hidden!important;text-decoration:none!important}
 .stay-gallery-card>img{height:auto!important;aspect-ratio:3/4;flex:0 0 auto}

@@ -41,6 +41,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
         description: listing.description,
         location: listing.location,
         href: `/stays/${listing.slug}`,
+        airbnbUrl: listing.bookUrl,
       }];
     }
     return options.map((option, index) => ({
@@ -50,6 +51,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
       description: option.meta,
       location: listing.location,
       href: `/stays/${listing.slug}#house-options`,
+      airbnbUrl: option.url,
     }));
   });
   const roomCards = orderedListings.flatMap((listing) =>
@@ -60,6 +62,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
       description: option.meta,
       location: listing.location,
       href: `/stays/${listing.slug}#room-options`,
+      airbnbUrl: option.url,
     })),
   );
   const areaOptions = [
@@ -185,15 +188,20 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
                 <div className="stays-area-heading"><span>Area</span><h3>{group.label}</h3><small>{group.cards.length} house options</small></div>
                 <div className="stays-card-grid">
                   {group.cards.map((card) => (
-                    <Link className="stays-card" href={card.href} key={card.key}>
-                      <img src={card.image} alt={card.title} />
-                      <div>
-                        <span>{card.location}</span>
-                        <h2>{card.title}</h2>
-                        <p>{card.description}</p>
-                        <b>View House →</b>
+                    <article className="stays-card" key={card.key}>
+                      <Link className="stays-card-main" href={card.href}>
+                        <img src={card.image} alt={card.title} />
+                        <div>
+                          <span>{card.location}</span>
+                          <h2>{card.title}</h2>
+                          <p>{card.description}</p>
+                        </div>
+                      </Link>
+                      <div className="stays-card-actions">
+                        <Link href={card.href}>View details</Link>
+                        <a href={card.airbnbUrl} target="_blank" rel="noreferrer">View on Airbnb →</a>
                       </div>
-                    </Link>
+                    </article>
                   ))}
                 </div>
               </section>
@@ -214,15 +222,20 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
                 <div className="stays-area-heading"><span>Area</span><h3>{group.label}</h3><small>{group.cards.length} room options</small></div>
                 <div className="stays-card-grid">
                   {group.cards.map((card) => (
-                    <Link className="stays-card" href={card.href} key={card.key}>
-                      <img src={card.image} alt={card.title} />
-                      <div>
-                        <span>{card.location}</span>
-                        <h2>{card.title}</h2>
-                        <p>{card.description}</p>
-                        <b>View Room →</b>
+                    <article className="stays-card" key={card.key}>
+                      <Link className="stays-card-main" href={card.href}>
+                        <img src={card.image} alt={card.title} />
+                        <div>
+                          <span>{card.location}</span>
+                          <h2>{card.title}</h2>
+                          <p>{card.description}</p>
+                        </div>
+                      </Link>
+                      <div className="stays-card-actions">
+                        <Link href={card.href}>View details</Link>
+                        <a href={card.airbnbUrl} target="_blank" rel="noreferrer">View on Airbnb →</a>
                       </div>
-                    </Link>
+                    </article>
                   ))}
                 </div>
               </section>
