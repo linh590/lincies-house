@@ -8,12 +8,14 @@ export const metadata: Metadata = {
 };
 
 type StaysPageProps = {
-  searchParams: Promise<{ area?: string | string[] }>;
+  searchParams: Promise<{ area?: string | string[]; type?: string | string[] }>;
 };
 
 export default async function StaysPage({ searchParams }: StaysPageProps) {
   const params = await searchParams;
   const requestedArea = Array.isArray(params.area) ? params.area[0] : params.area;
+  const requestedType = Array.isArray(params.type) ? params.type[0] : params.type;
+  const selectedType = requestedType === "house" || requestedType === "room" ? requestedType : undefined;
 
   const listingPriority = new Map([
     ["rosemead-ev-home-private-rooms", 0],
@@ -82,7 +84,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
       matches: (location: string) => location.startsWith("Los Angeles"),
     },
   ];
-  const selectedArea = areaOptions.find((area) => area.key === requestedArea);
+  const selectedArea = selectedType ? areaOptions.find((area) => area.key === requestedArea) : undefined;
   const locationGroups = selectedArea ? [selectedArea] : [];
   const groupedHouseCards = locationGroups
     .map((group) => ({ ...group, cards: houseCards.filter((card) => group.matches(card.location)) }))
@@ -90,7 +92,9 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
   const groupedRoomCards = locationGroups
     .map((group) => ({ ...group, cards: roomCards.filter((card) => group.matches(card.location)) }))
     .filter((group) => group.cards.length > 0);
-  const hasVisibleListings = groupedHouseCards.length > 0 || groupedRoomCards.length > 0;
+  const hasVisibleListings = selectedType === "house"
+    ? groupedHouseCards.length > 0
+    : selectedType === "room" && groupedRoomCards.length > 0;
 
 
   return (
@@ -101,7 +105,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
         </Link>
         <div>
           <Link href="/">Course Home</Link>
-          <Link href="#stay-options">AREA</Link>
+          <Link href={selectedType ? "#choose-area" : "#stay-options"}>AREA</Link>
           <Link href="/#contact">Contact</Link>
         </div>
       </nav>
@@ -111,7 +115,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
         <h1>Find Your Stay</h1>
         <p>
           Furnished homes for vacations, family visits, business travel and extended stays in Los Angeles.
-          Choose an area first to see only the homes and rooms available in that location.
+          Choose House or Room first, then select an area to see the matching listings.
         </p>
       </section>
 
@@ -120,61 +124,55 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
           <span>Short stays</span>
           <h2>Vacation &amp; Family Stays</h2>
           <p>Comfortable furnished homes for getaways, family visits and group trips.</p>
-          <div className="stay-card-area">
-            <b>Choose AREA</b>
-            <div className="stay-card-area-options">
-              {areaOptions.map((area) => (
-                <Link className={selectedArea?.key === area.key ? "active" : ""} href={`/stays?area=${area.key}#stay-options`} key={`vacation-${area.key}`}>
-                  {area.label}
-                </Link>
-              ))}
-            </div>
-          </div>
           <div className="stay-property-options" aria-label="Vacation and family stay property type">
-            <a className="stay-property-option house-property-option" href="#house-stays">
+            <Link className={`stay-property-option house-property-option${selectedType === "house" ? " selected" : ""}`} href="/stays?type=house#choose-area">
               <small>Entire place</small>
               <strong>House</strong>
-              <i>Browse houses →</i>
-            </a>
-            <a className="stay-property-option room-property-option" href="#room-stays">
+              <i>Choose area →</i>
+            </Link>
+            <Link className={`stay-property-option room-property-option${selectedType === "room" ? " selected" : ""}`} href="/stays?type=room#choose-area">
               <small>Private stay</small>
               <strong>Room</strong>
-              <i>Browse rooms →</i>
-            </a>
+              <i>Choose area →</i>
+            </Link>
           </div>
         </div>
         <div className="stay-type-card monthly-stay-card">
           <span>30+ day stays</span>
           <h2>Monthly Furnished Stays</h2>
           <p>Flexible furnished housing for business travel, relocation, healthcare and extended visits.</p>
-          <div className="stay-card-area">
-            <b>Choose AREA</b>
-            <div className="stay-card-area-options">
-              {areaOptions.map((area) => (
-                <Link className={selectedArea?.key === area.key ? "active" : ""} href={`/stays?area=${area.key}#stay-options`} key={`monthly-${area.key}`}>
-                  {area.label}
-                </Link>
-              ))}
-            </div>
-          </div>
           <div className="stay-property-options" aria-label="Monthly furnished stay property type">
-            <a className="stay-property-option house-property-option" href="#house-stays">
+            <Link className={`stay-property-option house-property-option${selectedType === "house" ? " selected" : ""}`} href="/stays?type=house#choose-area">
               <small>Entire place</small>
               <strong>House</strong>
-              <i>Browse houses →</i>
-            </a>
-            <a className="stay-property-option room-property-option" href="#room-stays">
+              <i>Choose area →</i>
+            </Link>
+            <Link className={`stay-property-option room-property-option${selectedType === "room" ? " selected" : ""}`} href="/stays?type=room#choose-area">
               <small>Private stay</small>
               <strong>Room</strong>
-              <i>Browse rooms →</i>
-            </a>
+              <i>Choose area →</i>
+            </Link>
           </div>
         </div>
       </section>
 
+      {selectedType && (
+        <section className="stays-area-picker" id="choose-area" aria-label={`Choose an area for ${selectedType}`}>
+          <div className="kicker">AREA</div>
+          <h2>Choose an area for a {selectedType}</h2>
+          <div className="stays-area-picker-grid">
+            {areaOptions.map((area) => (
+              <Link className={`stays-area-button${selectedArea?.key === area.key ? " active" : ""}`} href={`/stays?type=${selectedType}&area=${area.key}#available-homes`} key={area.key}>
+                <strong>{area.label}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {selectedArea && hasVisibleListings && (
         <div className="stays-inventory" id="available-homes">
-        {groupedHouseCards.length > 0 && (
+        {selectedType === "house" && groupedHouseCards.length > 0 && (
           <section className="stays-listing-section stays-filter-section" id="house-stays">
           <div className="stays-listing-heading">
             <div className="kicker">Entire Places</div>
@@ -203,7 +201,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
           </div>
           </section>
         )}
-        {groupedRoomCards.length > 0 && (
+        {selectedType === "room" && groupedRoomCards.length > 0 && (
           <section className="stays-listing-section stays-filter-section" id="room-stays">
           <div className="stays-listing-heading">
             <div className="kicker">Private Stays</div>
