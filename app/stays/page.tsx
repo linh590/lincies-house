@@ -3,7 +3,7 @@ import Link from "next/link";
 import { stayListings } from "./stayData";
 
 type StaysPageProps = {
-  searchParams: Promise<{ area?: string | string[]; type?: string | string[] }>;
+  searchParams: Promise<{ area?: string | string[]; type?: string | string[]; stay?: string | string[] }>;
 };
 
 const shareAreaLabels: Record<string, string> = {
@@ -17,24 +17,40 @@ export async function generateMetadata({ searchParams }: StaysPageProps): Promis
   const params = await searchParams;
   const requestedType = Array.isArray(params.type) ? params.type[0] : params.type;
   const requestedArea = Array.isArray(params.area) ? params.area[0] : params.area;
+  const requestedStay = Array.isArray(params.stay) ? params.stay[0] : params.stay;
   const selectedType = requestedType === "house" || requestedType === "room" ? requestedType : undefined;
+  const selectedStay = requestedStay === "vacation" || requestedStay === "monthly" ? requestedStay : undefined;
   const areaLabel = requestedArea ? shareAreaLabels[requestedArea] : undefined;
-  const subject = selectedType === "house"
-    ? "Furnished Houses"
-    : selectedType === "room"
-      ? "Private Rooms"
-      : "Furnished Stays";
+  const subject = selectedStay === "vacation"
+    ? selectedType === "house" ? "Vacation Houses" : selectedType === "room" ? "Vacation Rooms" : "Vacation Stays"
+    : selectedStay === "monthly"
+      ? selectedType === "house" ? "Monthly Furnished Houses" : selectedType === "room" ? "Monthly Furnished Rooms" : "Monthly Furnished Stays"
+      : selectedType === "house" ? "Furnished Houses" : selectedType === "room" ? "Private Rooms" : "Furnished Stays";
   const location = areaLabel ?? "Los Angeles & San Gabriel Valley";
   const title = `${subject} in ${location} | Lincies House`;
-  const description = selectedType === "room"
-    ? `Browse furnished private rooms in ${location} for short visits and monthly stays. View details and verify each stay on Airbnb.`
-    : selectedType === "house"
-      ? `Browse furnished houses in ${location} for vacations, family visits, business travel and monthly stays. View details and verify each home on Airbnb.`
-      : "Browse furnished houses and private rooms for vacations, family visits, business travel and extended stays with Lincies House.";
+  const description = selectedStay === "vacation"
+    ? `Browse ${selectedType === "room" ? "private rooms" : "furnished houses"} in ${location} for vacations, family visits and short stays. View details and verify each stay on Airbnb.`
+    : selectedStay === "monthly"
+      ? `Browse ${selectedType === "room" ? "private rooms" : "furnished houses"} in ${location} for monthly stays, business travel, relocation and healthcare assignments.`
+      : selectedType === "room"
+        ? `Browse furnished private rooms in ${location} for short visits and monthly stays. View details and verify each stay on Airbnb.`
+        : selectedType === "house"
+          ? `Browse furnished houses in ${location} for vacations, family visits, business travel and monthly stays. View details and verify each home on Airbnb.`
+          : "Browse furnished houses and private rooms for vacations, family visits, business travel and extended stays with Lincies House.";
+  const listingsInArea = areaLabel
+    ? stayListings.filter((listing) => listing.location.startsWith(areaLabel))
+    : stayListings;
+  const roomImage = listingsInArea
+    .flatMap((listing) => listing.airbnbOptions?.filter((option) => option.kind === "Room") ?? [])
+    .at(0)?.image;
+  const houseListing = listingsInArea.at(0);
+  const houseImage = houseListing?.airbnbOptions?.find((option) => option.kind === "House")?.image
+    ?? houseListing?.images[0];
   const image = selectedType === "room"
-    ? "/assets/stays/sunrise-studio/01.jpg"
-    : "/assets/stays/luxury-pool-jacuzzi/01.jpg";
+    ? roomImage ?? "/assets/stays/sunrise-studio/01.jpg"
+    : houseImage ?? "/assets/stays/luxury-pool-jacuzzi/01.jpg";
   const canonical = new URL("https://lincieshouse.com/stays");
+  if (selectedStay) canonical.searchParams.set("stay", selectedStay);
   if (selectedType) canonical.searchParams.set("type", selectedType);
   if (areaLabel && requestedArea) canonical.searchParams.set("area", requestedArea);
 
@@ -63,7 +79,9 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
   const params = await searchParams;
   const requestedArea = Array.isArray(params.area) ? params.area[0] : params.area;
   const requestedType = Array.isArray(params.type) ? params.type[0] : params.type;
+  const requestedStay = Array.isArray(params.stay) ? params.stay[0] : params.stay;
   const selectedType = requestedType === "house" || requestedType === "room" ? requestedType : undefined;
+  const selectedStay = requestedStay === "vacation" || requestedStay === "monthly" ? requestedStay : undefined;
 
   const listingPriority = new Map([
     ["rosemead-ev-home-private-rooms", 0],
@@ -176,12 +194,12 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
           <h2>Vacation &amp; Family Stays</h2>
           <p>Comfortable furnished homes for getaways, family visits and group trips.</p>
           <div className="stay-property-options" aria-label="Vacation and family stay property type">
-            <Link className={`stay-property-option house-property-option${selectedType === "house" ? " selected" : ""}`} href="/stays?type=house#choose-area">
+            <Link className={`stay-property-option house-property-option${selectedStay === "vacation" && selectedType === "house" ? " selected" : ""}`} href="/stays?stay=vacation&type=house#choose-area">
               <small>Entire place</small>
               <strong>House</strong>
               <i>Choose area →</i>
             </Link>
-            <Link className={`stay-property-option room-property-option${selectedType === "room" ? " selected" : ""}`} href="/stays?type=room#choose-area">
+            <Link className={`stay-property-option room-property-option${selectedStay === "vacation" && selectedType === "room" ? " selected" : ""}`} href="/stays?stay=vacation&type=room#choose-area">
               <small>Private stay</small>
               <strong>Room</strong>
               <i>Choose area →</i>
@@ -193,12 +211,12 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
           <h2>Monthly Furnished Stays</h2>
           <p>Flexible furnished housing for business travel, relocation, healthcare and extended visits.</p>
           <div className="stay-property-options" aria-label="Monthly furnished stay property type">
-            <Link className={`stay-property-option house-property-option${selectedType === "house" ? " selected" : ""}`} href="/stays?type=house#choose-area">
+            <Link className={`stay-property-option house-property-option${selectedStay === "monthly" && selectedType === "house" ? " selected" : ""}`} href="/stays?stay=monthly&type=house#choose-area">
               <small>Entire place</small>
               <strong>House</strong>
               <i>Choose area →</i>
             </Link>
-            <Link className={`stay-property-option room-property-option${selectedType === "room" ? " selected" : ""}`} href="/stays?type=room#choose-area">
+            <Link className={`stay-property-option room-property-option${selectedStay === "monthly" && selectedType === "room" ? " selected" : ""}`} href="/stays?stay=monthly&type=room#choose-area">
               <small>Private stay</small>
               <strong>Room</strong>
               <i>Choose area →</i>
@@ -208,12 +226,12 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
       </section>
 
       {selectedType && (
-        <section className="stays-area-picker" id="choose-area" aria-label={`Choose an area for ${selectedType}`}>
+        <section className="stays-area-picker" id="choose-area" aria-label={`Choose an area for ${selectedStay ?? "furnished"} ${selectedType}`}>
           <div className="kicker">AREA</div>
-          <h2>Choose an area for a {selectedType}</h2>
+          <h2>Choose an area for a {selectedStay === "monthly" ? "monthly" : selectedStay === "vacation" ? "vacation" : "furnished"} {selectedType}</h2>
           <div className="stays-area-picker-grid">
             {areaOptions.map((area) => (
-              <Link className={`stays-area-button${selectedArea?.key === area.key ? " active" : ""}`} href={`/stays?type=${selectedType}&area=${area.key}#available-homes`} key={area.key}>
+              <Link className={`stays-area-button${selectedArea?.key === area.key ? " active" : ""}`} href={`/stays?${selectedStay ? `stay=${selectedStay}&` : ""}type=${selectedType}&area=${area.key}#available-homes`} key={area.key}>
                 <strong>{area.label}</strong>
               </Link>
             ))}
