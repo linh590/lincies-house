@@ -7,7 +7,14 @@ export const metadata: Metadata = {
   description: "Find furnished Los Angeles homes for vacations, family visits, business travel, relocation and stays of 30 days or longer.",
 };
 
-export default function StaysPage() {
+type StaysPageProps = {
+  searchParams: Promise<{ area?: string | string[] }>;
+};
+
+export default async function StaysPage({ searchParams }: StaysPageProps) {
+  const params = await searchParams;
+  const requestedArea = Array.isArray(params.area) ? params.area[0] : params.area;
+
   const listingPriority = new Map([
     ["rosemead-ev-home-private-rooms", 0],
     ["pink-cute-house", 1],
@@ -53,7 +60,7 @@ export default function StaysPage() {
       href: `/stays/${listing.slug}#room-options`,
     })),
   );
-  const locationGroups = [
+  const areaOptions = [
     {
       key: "monterey-park",
       label: "Monterey Park",
@@ -70,22 +77,20 @@ export default function StaysPage() {
       matches: (location: string) => location.startsWith("West Covina"),
     },
     {
-      key: "dallas",
-      label: "Dallas",
-      matches: (location: string) => location.startsWith("Dallas") || location.startsWith("Plano"),
-    },
-    {
-      key: "other-locations",
-      label: "Other Locations",
-      matches: (location: string) => !["Monterey Park", "Rosemead", "West Covina", "Dallas", "Plano"].some((city) => location.startsWith(city)),
+      key: "los-angeles",
+      label: "Los Angeles",
+      matches: (location: string) => location.startsWith("Los Angeles"),
     },
   ];
+  const selectedArea = areaOptions.find((area) => area.key === requestedArea);
+  const locationGroups = selectedArea ? [selectedArea] : [];
   const groupedHouseCards = locationGroups
     .map((group) => ({ ...group, cards: houseCards.filter((card) => group.matches(card.location)) }))
     .filter((group) => group.cards.length > 0);
   const groupedRoomCards = locationGroups
     .map((group) => ({ ...group, cards: roomCards.filter((card) => group.matches(card.location)) }))
     .filter((group) => group.cards.length > 0);
+  const hasVisibleListings = groupedHouseCards.length > 0 || groupedRoomCards.length > 0;
 
 
   return (
@@ -96,7 +101,7 @@ export default function StaysPage() {
         </Link>
         <div>
           <Link href="/">Course Home</Link>
-          <Link href="#available-homes">All Stays</Link>
+          <Link href="#choose-area">AREA</Link>
           <Link href="/#contact">Contact</Link>
         </div>
       </nav>
@@ -106,8 +111,26 @@ export default function StaysPage() {
         <h1>Find Your Stay</h1>
         <p>
           Furnished homes for vacations, family visits, business travel and extended stays in Los Angeles.
-          Choose the stay that fits your trip, then explore available homes below.
+          Choose an area first to see only the homes and rooms available in that location.
         </p>
+      </section>
+
+      <section className="stays-area-picker" id="choose-area" aria-label="Choose an area">
+        <div className="kicker">AREA</div>
+        <h2>Where would you like to stay?</h2>
+        <p>Select one area to view its listings. You can share the selected area link directly.</p>
+        <div className="stays-area-picker-grid">
+          {areaOptions.map((area) => (
+            <Link
+              className={`stays-area-button${selectedArea?.key === area.key ? " active" : ""}`}
+              href={`/stays?area=${area.key}#available-homes`}
+              key={area.key}
+            >
+              <span>View stays in</span>
+              <strong>{area.label}</strong>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="stay-type-grid" aria-label="Choose a stay type">
@@ -147,8 +170,10 @@ export default function StaysPage() {
         </div>
       </section>
 
-      <div className="stays-inventory" id="available-homes">
-        <section className="stays-listing-section stays-filter-section" id="house-stays">
+      {selectedArea && hasVisibleListings && (
+        <div className="stays-inventory" id="available-homes">
+        {groupedHouseCards.length > 0 && (
+          <section className="stays-listing-section stays-filter-section" id="house-stays">
           <div className="stays-listing-heading">
             <div className="kicker">Entire Places</div>
             <h2>Available Houses</h2>
@@ -174,8 +199,10 @@ export default function StaysPage() {
               </section>
             ))}
           </div>
-        </section>
-        <section className="stays-listing-section stays-filter-section" id="room-stays">
+          </section>
+        )}
+        {groupedRoomCards.length > 0 && (
+          <section className="stays-listing-section stays-filter-section" id="room-stays">
           <div className="stays-listing-heading">
             <div className="kicker">Private Stays</div>
             <h2>Available Rooms</h2>
@@ -201,8 +228,17 @@ export default function StaysPage() {
               </section>
             ))}
           </div>
+          </section>
+        )}
+        </div>
+      )}
+      {selectedArea && !hasVisibleListings && (
+        <section className="stays-area-empty" id="available-homes">
+          <div className="kicker">{selectedArea.label}</div>
+          <h2>No listings are available in this area yet.</h2>
+          <p>Please choose another area or contact Lincies House for help.</p>
         </section>
-      </div>
+      )}
     </main>
   );
 }
