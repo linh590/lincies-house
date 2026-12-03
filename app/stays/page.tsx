@@ -101,7 +101,7 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
         </Link>
         <div>
           <Link href="/">Course Home</Link>
-          <Link href="#choose-area">AREA</Link>
+          <Link href="#stay-options">AREA</Link>
           <Link href="/#contact">Contact</Link>
         </div>
       </nav>
@@ -115,29 +115,21 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
         </p>
       </section>
 
-      <section className="stays-area-picker" id="choose-area" aria-label="Choose an area">
-        <div className="kicker">AREA</div>
-        <h2>Where would you like to stay?</h2>
-        <p>Select one area to view its listings. You can share the selected area link directly.</p>
-        <div className="stays-area-picker-grid">
-          {areaOptions.map((area) => (
-            <Link
-              className={`stays-area-button${selectedArea?.key === area.key ? " active" : ""}`}
-              href={`/stays?area=${area.key}#available-homes`}
-              key={area.key}
-            >
-              <span>View stays in</span>
-              <strong>{area.label}</strong>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="stay-type-grid" aria-label="Choose a stay type">
+      <section className="stay-type-grid" id="stay-options" aria-label="Choose an area and stay type">
         <div className="stay-type-card vacation-stay-card">
           <span>Short stays</span>
           <h2>Vacation &amp; Family Stays</h2>
           <p>Comfortable furnished homes for getaways, family visits and group trips.</p>
+          <div className="stay-card-area">
+            <b>Choose AREA</b>
+            <div className="stay-card-area-options">
+              {areaOptions.map((area) => (
+                <Link className={selectedArea?.key === area.key ? "active" : ""} href={`/stays?area=${area.key}#stay-options`} key={`vacation-${area.key}`}>
+                  {area.label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <div className="stay-property-options" aria-label="Vacation and family stay property type">
             <a className="stay-property-option house-property-option" href="#house-stays">
               <small>Entire place</small>
@@ -155,6 +147,16 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
           <span>30+ day stays</span>
           <h2>Monthly Furnished Stays</h2>
           <p>Flexible furnished housing for business travel, relocation, healthcare and extended visits.</p>
+          <div className="stay-card-area">
+            <b>Choose AREA</b>
+            <div className="stay-card-area-options">
+              {areaOptions.map((area) => (
+                <Link className={selectedArea?.key === area.key ? "active" : ""} href={`/stays?area=${area.key}#stay-options`} key={`monthly-${area.key}`}>
+                  {area.label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <div className="stay-property-options" aria-label="Monthly furnished stay property type">
             <a className="stay-property-option house-property-option" href="#house-stays">
               <small>Entire place</small>
