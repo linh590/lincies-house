@@ -2,14 +2,62 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { stayListings } from "./stayData";
 
-export const metadata: Metadata = {
-  title: "Stays | Furnished Vacation & Monthly Homes in Los Angeles | Lincies House",
-  description: "Find furnished Los Angeles homes for vacations, family visits, business travel, relocation and stays of 30 days or longer.",
-};
-
 type StaysPageProps = {
   searchParams: Promise<{ area?: string | string[]; type?: string | string[] }>;
 };
+
+const shareAreaLabels: Record<string, string> = {
+  "monterey-park": "Monterey Park",
+  rosemead: "Rosemead",
+  "west-covina": "West Covina",
+  "los-angeles": "Los Angeles",
+};
+
+export async function generateMetadata({ searchParams }: StaysPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const requestedType = Array.isArray(params.type) ? params.type[0] : params.type;
+  const requestedArea = Array.isArray(params.area) ? params.area[0] : params.area;
+  const selectedType = requestedType === "house" || requestedType === "room" ? requestedType : undefined;
+  const areaLabel = requestedArea ? shareAreaLabels[requestedArea] : undefined;
+  const subject = selectedType === "house"
+    ? "Furnished Houses"
+    : selectedType === "room"
+      ? "Private Rooms"
+      : "Furnished Stays";
+  const location = areaLabel ?? "Los Angeles & San Gabriel Valley";
+  const title = `${subject} in ${location} | Lincies House`;
+  const description = selectedType === "room"
+    ? `Browse furnished private rooms in ${location} for short visits and monthly stays. View details and verify each stay on Airbnb.`
+    : selectedType === "house"
+      ? `Browse furnished houses in ${location} for vacations, family visits, business travel and monthly stays. View details and verify each home on Airbnb.`
+      : "Browse furnished houses and private rooms for vacations, family visits, business travel and extended stays with Lincies House.";
+  const image = selectedType === "room"
+    ? "/assets/stays/sunrise-studio/01.jpg"
+    : "/assets/stays/luxury-pool-jacuzzi/01.jpg";
+  const canonical = new URL("https://lincieshouse.com/stays");
+  if (selectedType) canonical.searchParams.set("type", selectedType);
+  if (areaLabel && requestedArea) canonical.searchParams.set("area", requestedArea);
+
+  return {
+    title,
+    description,
+    alternates: { canonical: canonical.toString() },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: canonical.toString(),
+      siteName: "Lincies House",
+      images: [{ url: image, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
 
 export default async function StaysPage({ searchParams }: StaysPageProps) {
   const params = await searchParams;
