@@ -61,6 +61,7 @@ const airbnbLinks = {
   walnutGroveQueenWorkspace: "https://www.airbnb.com/rooms/1637640046433783608",
   walnutGroveQueenKitchen: "https://www.airbnb.com/rooms/1639497499054825547",
   walnutGroveQueenParking: "https://www.airbnb.com/rooms/1614276268652381671",
+  elSereno2BR: "https://www.airbnb.com/rooms/1833130071401252280",
 };
 
 function stayImages(slug: string) {
@@ -68,6 +69,37 @@ function stayImages(slug: string) {
 }
 
 export const stayListings: StayListing[] = [
+  {
+    slug: "el-sereno-2br-home",
+    title: "El Sereno 2BR/2BA | USC Keck & Cal State LA",
+    shortTitle: "El Sereno 2BR Home",
+    location: "El Sereno, Los Angeles",
+    description: "A furnished two-bedroom, two-bath Los Angeles home for up to four guests, conveniently located near USC Keck, Cal State LA and Downtown LA.",
+    bookUrl: airbnbLinks.elSereno2BR,
+    reviewUrl: airbnbLinks.elSereno2BR,
+    type: "Entire Home",
+    sleeps: "Up to 4 Guests",
+    bedrooms: "2 Bedrooms · 2 Queen Beds",
+    bathrooms: "2 Bathrooms",
+    parking: "See Airbnb Details",
+    wifi: "WiFi",
+    checkIn: "See Airbnb Details",
+    images: stayImages("el-sereno-2br-home"),
+    love: [
+      "Private entire home for up to four guests",
+      "Two queen bedrooms and two bathrooms",
+      "Equipped kitchen with refrigerator, stove, microwave and coffee maker",
+      "In-home washer and dryer, WiFi, TV, air conditioning and heating",
+      "Well suited for healthcare assignments, university visits and extended stays",
+    ],
+    reviews: [],
+    locationHighlights: [
+      "El Sereno on Los Angeles' Eastside",
+      "About 5–10 minutes from USC Keck and the USC Health Sciences campus",
+      "About 5–10 minutes from Cal State LA",
+      "Convenient for Downtown LA, Alhambra, Highland Park, Dodger Stadium and Pasadena",
+    ],
+  },
   {
     slug: "luxury-pool-jacuzzi",
     title: "Luxury Home with Pool & Jacuzzi",

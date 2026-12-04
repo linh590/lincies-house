@@ -84,13 +84,14 @@ export default async function StaysPage({ searchParams }: StaysPageProps) {
   const selectedStay = requestedStay === "vacation" || requestedStay === "monthly" ? requestedStay : undefined;
 
   const listingPriority = new Map([
-    ["rosemead-ev-home-private-rooms", 0],
-    ["pink-cute-house", 1],
-    ["rosemead-house-private-rooms", 2],
-    ["monterey-park-house-private-rooms", 3],
-    ["monterey-park-front-back-houses", 4],
-    ["dallas-spacious-4br-home", 5],
-    ["plano-spacious-4br-home", 6],
+    ["el-sereno-2br-home", 0],
+    ["rosemead-ev-home-private-rooms", 1],
+    ["pink-cute-house", 2],
+    ["rosemead-house-private-rooms", 3],
+    ["monterey-park-house-private-rooms", 4],
+    ["monterey-park-front-back-houses", 5],
+    ["dallas-spacious-4br-home", 6],
+    ["plano-spacious-4br-home", 7],
   ]);
   const orderedListings = [...stayListings].sort((a, b) => {
     const aPriority = listingPriority.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
