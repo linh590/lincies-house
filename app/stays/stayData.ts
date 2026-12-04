@@ -438,7 +438,7 @@ export const stayListings: StayListing[] = [
     parking: "Parking instructions after booking",
     wifi: "WiFi",
     checkIn: "Check-in instructions after booking",
-    images: stayImages("el-sereno-two-bedroom-home"),
+    images: [1, 2, 3, 11, 12, 6, 7, 4, 5, 8].map((number) => `/assets/stays/el-sereno-two-bedroom-home/${String(number).padStart(2, "0")}.jpg`),
     love: [
       "Two queen bedrooms and two bathrooms for up to four guests",
       "Kitchen with stove, refrigerator, microwave and coffee maker",
