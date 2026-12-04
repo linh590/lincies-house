@@ -156,7 +156,7 @@ export default async function StayDetailPage({ params }: StayPageProps) {
           </div>
         </section>
 
-        <section className="stay-info-section stay-review-section">
+        {listing.slug !== "el-sereno-two-bedroom-home" && <section className="stay-info-section stay-review-section">
           <div className="stay-section-head">
             <div>
               <div className="kicker">Airbnb Guest Reviews</div>
@@ -182,7 +182,7 @@ export default async function StayDetailPage({ params }: StayPageProps) {
               </a>
             </div>
           )}
-        </section>
+        </section>}
 
         <section className="stay-extra-photos">
           {listing.images.slice(7, 10).map((image, index) => (

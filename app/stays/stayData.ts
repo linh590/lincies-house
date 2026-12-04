@@ -423,6 +423,38 @@ export const stayListings: StayListing[] = [
       { title: "Private Dallas 4BR | Seven Beds & 3 Baths", meta: "4 bedrooms · 7 beds · 3 baths · up to 14 guests", kind: "House", url: airbnbLinks.dallasRoyal4BR, image: "/assets/stays/dallas-spacious-home/airbnb-01.jpg" },
     ],
   },
+  {
+    slug: "el-sereno-two-bedroom-home",
+    title: "El Sereno Home | 2BR, 2BA near Cal State LA",
+    shortTitle: "El Sereno 2BR Home",
+    location: "Los Angeles, California · El Sereno",
+    description: "Make yourself at home in El Sereno, near Alhambra and Cal State LA. This private Los Angeles home welcomes up to four guests with two queen bedrooms, two bathrooms, a kitchen, WiFi, air conditioning, heating, and a washer and dryer. A practical base for family visits, work travel and settling in between homes.",
+    bookUrl: "https://www.airbnb.com/rooms/1833130071401252280",
+    reviewUrl: "https://www.airbnb.com/rooms/1833130071401252280",
+    type: "Entire Home",
+    sleeps: "Up to 4 Guests",
+    bedrooms: "2 Queen Bedrooms",
+    bathrooms: "2 Bathrooms",
+    parking: "Parking instructions after booking",
+    wifi: "WiFi",
+    checkIn: "Check-in instructions after booking",
+    images: stayImages("el-sereno-two-bedroom-home"),
+    love: [
+      "Two queen bedrooms and two bathrooms for up to four guests",
+      "Kitchen with stove, refrigerator, microwave and coffee maker",
+      "Washer and dryer for everyday convenience",
+      "Air conditioning, heating and TV",
+      "Entire-home access; exterior security cameras are present",
+      "Quiet hours after 9 PM; no parties, events or smoking",
+    ],
+    reviews: [],
+    locationHighlights: [
+      "El Sereno, Los Angeles, near Alhambra",
+      "Near Cal State LA",
+      "Consider the USC Health Sciences and Keck Hospital area when planning your route",
+      "Travel times vary with traffic; check your specific destination before booking",
+    ],
+  },
 ];
 
 export function getStayListing(slug: string) {
