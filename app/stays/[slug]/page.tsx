@@ -156,7 +156,7 @@ export default async function StayDetailPage({ params }: StayPageProps) {
           </div>
         </section>
 
-        {listing.slug !== "el-sereno-two-bedroom-home" && <section className="stay-info-section stay-review-section">
+        {!["el-sereno-two-bedroom-home", "west-covina-four-bedroom-monthly-home"].includes(listing.slug) && <section className="stay-info-section stay-review-section">
           <div className="stay-section-head">
             <div>
               <div className="kicker">Airbnb Guest Reviews</div>
